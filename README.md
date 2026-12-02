@@ -5,13 +5,7 @@
 1. Create a Supabase project. In **SQL Editor** run `supabase/schema.sql`, then `supabase/seed.sql`.
 2. Copy `.env.example` to `.env.local` and fill in the project URL and anon key (Settings > API).
 3. `npm install` then `npm run dev` (http://localhost:3000).
-4. Make the first admin: open `/staff/register`, sign up, confirm the email, then run in SQL Editor:
-   `update public.profiles set role='admin', can_read_stories=true where email='YOUR@EMAIL';`
-   Next admins/staff are approved from **Dashboard > Users** (new sign-ups are `pending` and see nothing).
 
-## URLs
-Public: `/`, `/gallery`, `/gallery/members/[id]`, `/gallery/events/[id]`, `/trusted`, `/testimonials`, `/affiliations`, `/affiliations/[slug]`, `/tell-your-story`, `/privacy`.
-Staff (not linked anywhere public): `/staff/login`, `/staff/register`, `/staff/dashboard`. To change the login URL, rename the `src/app/(staff)/staff` folder and update the paths in `src/proxy.js`, `AuthForm.js` and `Dashboard.js`.
 
 ## How the safety rules are enforced (in the database, not just the UI)
 - Visitors can only INSERT into `stories` (never read), and only when `consent_storage = true`.
